@@ -6,7 +6,7 @@ function visible(flag){eye.setAttribute('aria-pressed',String(flag));eye.setAttr
 eye.addEventListener('click',()=>{visible(pass.type==='password');pass.focus()});
 pass.addEventListener('input',()=>state());
 let sealed;
-const load=()=>fetch('./content.bin',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(async r=>{if(!r.ok)throw Error('load');const a=new Uint8Array(await r.arrayBuffer());if(a.length<88||new TextDecoder().decode(a.slice(0,4))!=='FOL2')throw Error('load');return a}).catch(()=>null);
+const load=()=>fetch('./content.bin?r=2',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(async r=>{if(!r.ok)throw Error('load');const a=new Uint8Array(await r.arrayBuffer());if(a.length<88||new TextDecoder().decode(a.slice(0,4))!=='FOL2')throw Error('load');return a}).catch(()=>null);
 sealed=load();
 async function openPacket(a,value){
  const raw=new TextEncoder().encode(value);
@@ -31,4 +31,3 @@ form.addEventListener('submit',async e=>{
 function closeViewer(){pass.value='';visible(false);frame.removeAttribute('srcdoc');byId('view').hidden=true;byId('first').hidden=false;document.title='Материалы для встречи';state()}
 window.addEventListener('message',e=>{if(e.source===frame.contentWindow&&e.data==='end-view')closeViewer()});
 window.addEventListener('pagehide',closeViewer);
-
