@@ -6,7 +6,7 @@ function visible(flag){eye.setAttribute('aria-pressed',String(flag));eye.setAttr
 eye.addEventListener('click',()=>{visible(pass.type==='password');pass.focus()});
 pass.addEventListener('input',()=>state());
 let sealed;
-const load=()=>fetch('./content.bin?r=6',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(async r=>{if(!r.ok)throw Error('load');const a=new Uint8Array(await r.arrayBuffer());if(a.length<88||new TextDecoder().decode(a.slice(0,4))!=='FOL2')throw Error('load');return a}).catch(()=>null);
+const load=()=>fetch('./content.bin?r=7',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(async r=>{if(!r.ok)throw Error('load');const a=new Uint8Array(await r.arrayBuffer());if(a.length<88||new TextDecoder().decode(a.slice(0,4))!=='FOL2')throw Error('load');return a}).catch(()=>null);
 sealed=load();
 async function openPacket(a,value){
  const raw=new TextEncoder().encode(value);
