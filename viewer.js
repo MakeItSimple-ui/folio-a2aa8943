@@ -6,7 +6,7 @@ function visible(flag){eye.setAttribute('aria-pressed',String(flag));eye.setAttr
 eye.addEventListener('click',()=>{visible(pass.type==='password');pass.focus()});
 pass.addEventListener('input',()=>state());
 let sealed;
-const load=()=>fetch('./content.bin?r=10',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(async r=>{if(!r.ok)throw Error('load');const a=new Uint8Array(await r.arrayBuffer());if(a.length<88||new TextDecoder().decode(a.slice(0,4))!=='FOL2')throw Error('load');return a}).catch(()=>null);
+const load=()=>fetch('./content.bin?r=11',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'}).then(async r=>{if(!r.ok)throw Error('load');const a=new Uint8Array(await r.arrayBuffer());if(a.length<88||new TextDecoder().decode(a.slice(0,4))!=='FOL2')throw Error('load');return a}).catch(()=>null);
 sealed=load();
 async function openPacket(a,value){
  const raw=new TextEncoder().encode(value);
@@ -24,7 +24,7 @@ form.addEventListener('submit',async e=>{
   const a=await sealed;
   if(!a){sealed=load();state('Файл недоступен. Проверьте соединение и повторите.');return}
   const doc=await openPacket(a,pass.value.trim());visible(false);pass.value='';
-  const part=/^#(0[0-9]|10)$/.exec(location.hash);
+  const part=/^#(0[0-9]|1[01])$/.exec(location.hash);
   frame.srcdoc=part?doc.replace('<body>','<body data-part="'+part[1]+'">'):doc;byId('first').hidden=true;byId('view').hidden=false;document.title='Презентация';
  }catch{state('Пароль не подходит. Проверьте его и попробуйте ещё раз.');pass.focus();pass.select()}
  finally{go.disabled=false;go.querySelector('span').textContent='Открыть'}
@@ -34,12 +34,12 @@ window.addEventListener('message',e=>{if(e.source===frame.contentWindow&&e.data=
 window.addEventListener('pagehide',closeViewer);
 // Relative chapter navigation keeps the address free of content or credentials.
 window.addEventListener('message',event=>{
- if(event.source!==frame.contentWindow||event.data?.type!=='part'||!/^([0][0-9]|10)$/.test(event.data.page)||byId('view').hidden)return;
+ if(event.source!==frame.contentWindow||event.data?.type!=='part'||!/^([0][0-9]|1[01])$/.test(event.data.page)||byId('view').hidden)return;
  const next='#'+event.data.page;
  if(location.hash!==next)history.pushState(null,'',next)
 });
 window.addEventListener('hashchange',()=>{
  if(byId('view').hidden)return;
- const selection=/^#(0[0-9]|10)$/.exec(location.hash);
+ const selection=/^#(0[0-9]|1[01])$/.exec(location.hash);
  frame.contentWindow.postMessage({type:'go',page:selection?selection[1]:'00'},'*')
 });
